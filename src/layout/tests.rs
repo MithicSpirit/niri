@@ -4,8 +4,8 @@ use insta::{assert_compact_debug_snapshot, assert_snapshot};
 use niri_config::utils::Flag;
 use niri_config::workspace::WorkspaceName;
 use niri_config::{
-    CenterFocusedColumn, FloatOrInt, OutputName, Struts, TabIndicatorLength, TabIndicatorPosition,
-    WorkspaceReference,
+    CenterFocusedColumn, DefaultColumnWidth, FloatOrInt, OutputName, Struts, TabIndicatorLength,
+    TabIndicatorPosition, WorkspaceReference,
 };
 use proptest::prelude::*;
 use proptest_derive::Arbitrary;
@@ -3897,7 +3897,10 @@ fn preset_column_width_reset_after_set_width() {
 
     let options = Options {
         layout: niri_config::Layout {
-            default_column_width: None,
+            default_column_width: DefaultColumnWidth {
+                size: None,
+                maximize: false,
+            },
             preset_column_widths: vec![PresetSize::Fixed(500), PresetSize::Fixed(1000)],
             ..Default::default()
         },
@@ -3924,7 +3927,10 @@ fn preset_column_width_matches_for_new_window() {
 
     let options = Options {
         layout: niri_config::Layout {
-            default_column_width: Some(PresetSize::Proportion(0.5)),
+            default_column_width: DefaultColumnWidth {
+                size: Some(PresetSize::Proportion(0.5)),
+                maximize: false,
+            },
             preset_column_widths: vec![PresetSize::Proportion(0.5), PresetSize::Proportion(0.75)],
             ..Default::default()
         },
